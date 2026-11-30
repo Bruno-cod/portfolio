@@ -86,6 +86,8 @@
 @layer base {
   html {
     -webkit-text-size-adjust: 100%;
+    /* reserva o espaço da barra de rolagem → sem "pulo" ao travar o scroll no modal */
+    scrollbar-gutter: stable;
   }
 
   body {

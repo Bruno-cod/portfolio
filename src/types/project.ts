@@ -62,6 +62,8 @@ export interface ProjectCase {
   subtitle: string;
   period: ProjectPeriod;
   context: ProjectContext;
+  /** Disciplina/curso dentro do contexto (ex.: "Programação Orientada a Objetos"). */
+  course?: string;
   /** Seu papel no projeto (ex.: "Desenvolvedor Full-Stack — equipe de 5"). */
   role: string;
   stack: StackItem[];
@@ -80,6 +82,8 @@ export interface ProjectCase {
   results: ProjectResult[];
   /** Pontos fortes em bullets curtos (para cards e resumo do case). */
   highlights: string[];
+  /** Evoluções planejadas / o que melhoraria a seguir (mostra visão crítica). */
+  nextSteps?: string[];
 
   // --- Opcionais de apresentação ----------------------------------------
   cover?: ProjectImage;
