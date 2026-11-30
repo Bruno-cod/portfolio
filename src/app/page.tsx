@@ -1,69 +1,119 @@
-import Image from "next/image";
+import { ArrowDown, FolderGit2, Mail, UserRound } from "lucide-react";
+import { SectionWrapper } from "@/components/layout/section-wrapper";
+import { StaggerGroup, StaggerItem } from "@/components/motion/stagger";
+import { ButtonLink } from "@/components/ui/button";
 
-export default function Home() {
+/*
+ * ETAPA 1 — one-page com seções PLACEHOLDER, só para validar scroll suave,
+ * scroll spy da Navbar e animações de entrada. Conteúdo real nas próximas etapas.
+ */
+
+const placeholderCases = ["case_01", "case_02", "case_03"];
+
+function PlaceholderBlock({ icon: Icon, text }: { icon: typeof Mail; text: string }) {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <StaggerItem className="surface-card flex min-h-72 flex-col items-center justify-center gap-3 border-dashed p-8 text-center">
+      <span className="flex size-12 items-center justify-center rounded-2xl bg-accent-soft text-accent">
+        <Icon className="size-5" aria-hidden="true" />
+      </span>
+      <p className="max-w-sm text-sm text-muted">{text}</p>
+    </StaggerItem>
+  );
+}
+
+export default function HomePage() {
+  return (
+    <>
+      {/* 01 · INÍCIO */}
+      <SectionWrapper
+        id="inicio"
+        variant="plain"
+        className="flex min-h-svh w-full items-center pt-[calc(var(--header-height)+2rem)]"
+      >
+        <div className="max-w-3xl">
+          <StaggerItem>
+            <p className="tag text-mint!">
+              <span className="size-1.5 rounded-full bg-mint" aria-hidden="true" />
+              disponível para estágio · full-stack jr.
+            </p>
+          </StaggerItem>
+          <StaggerItem>
+            <h1 className="mt-6 text-5xl sm:text-7xl">
+              Olá, eu sou o <span className="text-accent">Bruno</span>.
+            </h1>
+          </StaggerItem>
+          <StaggerItem>
+            <p className="mt-6 max-w-2xl text-lg sm:text-xl">
+              Desenvolvedor Full-Stack em formação na CESAR School. {/* placeholder */}
+              Texto final do hero será escrito na próxima etapa.
+            </p>
+          </StaggerItem>
+          <StaggerItem className="mt-10 flex flex-wrap gap-3">
+            <ButtonLink href="#projetos">
+              Ver projetos
+              <ArrowDown className="size-4" aria-hidden="true" />
+            </ButtonLink>
+            <ButtonLink href="#contato" variant="secondary">
+              Entrar em contato
+            </ButtonLink>
+          </StaggerItem>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
+      </SectionWrapper>
+
+      {/* 02 · PROJETOS */}
+      <SectionWrapper
+        id="projetos"
+        eyebrow="02 · projetos"
+        title="Estudos de caso"
+        description="Cada card abrirá o case completo em um modal animado, sem sair da página (Etapa 3)."
+      >
+        <StaggerGroup stagger={0.12} className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {placeholderCases.map((label) => (
+            <StaggerItem
+              key={label}
+              whileHover={{ y: -4 }}
+              className="surface-card flex min-h-64 flex-col p-6 hover:border-border-strong hover:shadow-tactile-hover"
+            >
+              <div className="flex items-center justify-between">
+                <span className="tag text-accent!">{label}</span>
+                <FolderGit2 className="size-5 text-muted" aria-hidden="true" />
+              </div>
+              <h3 className="mt-6 text-xl">Projeto placeholder</h3>
+              <p className="mt-2 text-sm text-muted">
+                Título, resumo e stack virão de <code className="font-mono">ProjectCase</code>.
+              </p>
+              <div className="mt-auto flex flex-wrap gap-2 pt-6">
+                {["Next.js", "TypeScript", "Node"].map((t) => (
+                  <span key={t} className="tag">
+                    {t}
+                  </span>
+                ))}
+              </div>
+            </StaggerItem>
+          ))}
+        </StaggerGroup>
+      </SectionWrapper>
+
+      {/* 03 · SOBRE */}
+      <SectionWrapper
+        id="sobre"
+        eyebrow="03 · sobre"
+        title="Sobre mim"
+        description="Trajetória, formação e o que me motiva a construir software."
+      >
+        <PlaceholderBlock icon={UserRound} text="Conteúdo da seção Sobre — próxima etapa." />
+      </SectionWrapper>
+
+      {/* 04 · CONTATO */}
+      <SectionWrapper
+        id="contato"
+        recede={false}
+        eyebrow="04 · contato"
+        title="Vamos conversar"
+        description="Aberto a oportunidades de estágio e Desenvolvedor Full-Stack Jr."
+      >
+        <PlaceholderBlock icon={Mail} text="Formulário / links de contato — próxima etapa." />
+      </SectionWrapper>
+    </>
   );
 }
