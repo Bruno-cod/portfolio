@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, motion, useScroll, useSpring } from "framer-motion";
 import { Menu, X } from "lucide-react";
 import { navItems, sectionIds, siteConfig, type SectionId } from "@/config/site";
 import { useScrollSpy } from "@/hooks/use-scroll-spy";
@@ -13,6 +13,11 @@ export function Navbar() {
   const { active, lockTo } = useScrollSpy(sectionIds);
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+
+  // Barra de XP: progresso da rolagem da página (com mola para suavizar)
+  const { scrollYProgress } = useScroll();
+  const xp = useSpring(scrollYProgress, { stiffness: 220, damping: 32, restDelta: 0.001 });
+  const level = sectionIds.indexOf(active) + 1;
 
   // Borda/blur ficam mais evidentes depois que o usuário começa a rolar
   useEffect(() => {
@@ -60,7 +65,7 @@ export function Navbar() {
             {siteConfig.name.charAt(0)}
           </span>
           <span className="font-display text-lg font-semibold tracking-tight text-foreground">
-            {siteConfig.name}
+            {siteConfig.shortName}
             <span className="text-mint">.</span>
           </span>
         </a>
@@ -96,6 +101,26 @@ export function Navbar() {
             );
           })}
         </ul>
+        {/* HUD: nível = seção atual */}
+        <span
+          title="Seção atual"
+          className="label-pixel hidden h-10 min-w-16 items-center justify-center rounded-2xl border border-border px-3 text-mint lg:inline-flex"
+        >
+          <span className="sr-only">Seção </span>
+          LV
+          <AnimatePresence mode="popLayout" initial={false}>
+            <motion.span
+              key={level}
+              initial={{ y: -10, opacity: 0 }}
+              animate={{ y: 0, opacity: 1 }}
+              exit={{ y: 10, opacity: 0 }}
+              transition={{ type: "spring", stiffness: 500, damping: 30 }}
+              className="ml-1.5 inline-block text-foreground"
+            >
+              {String(level).padStart(2, "0")}
+            </motion.span>
+          </AnimatePresence>
+        </span>
         <ThemeToggle />
         </div>
 
@@ -115,6 +140,14 @@ export function Navbar() {
         </motion.button>
         </div>
       </nav>
+
+      {/* Barra de XP — enche conforme a página é rolada */}
+      <div aria-hidden="true" className="absolute inset-x-0 -bottom-px h-[3px] bg-border/60">
+        <motion.div
+          style={{ scaleX: xp }}
+          className="h-full origin-left rounded-r-full bg-linear-to-r from-accent to-mint"
+        />
+      </div>
 
       {/* Mobile: painel flutuante (absoluto → não empurra o layout) */}
       <AnimatePresence>

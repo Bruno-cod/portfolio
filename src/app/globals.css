@@ -30,6 +30,7 @@
   --accent-hover: #b3bdf6;
   --accent-soft: rgb(155 168 242 / 0.12);
   --accent-foreground: #131522;
+  --accent-depth: #5f6cc4; /* "degrau" 3D dos botões de fliperama */
 
   --mint: #85e0c4; /* menta suave — destaque secundário */
   --mint-soft: rgb(133 224 196 / 0.12);
@@ -64,9 +65,10 @@
   --accent-hover: #3f4fbe;
   --accent-soft: rgb(78 95 208 / 0.1);
   --accent-foreground: #ffffff;
+  --accent-depth: #2f3c9e;
 
-  --mint: #178a68; /* menta escurecido */
-  --mint-soft: rgb(23 138 104 / 0.1);
+  --mint: #127556; /* menta escurecido (AA sobre fundos claros) */
+  --mint-soft: rgb(18 117 86 / 0.1);
 
   --shadow-tactile:
     inset 0 1px 0 rgb(255 255 255 / 0.9), 0 1px 2px rgb(22 25 39 / 0.06),
@@ -183,6 +185,75 @@
   font-size: 0.75rem;
   line-height: 1.25rem;
   color: var(--foreground-body);
+}
+
+/*
+ * Botão de fliperama: "degrau" sólido embaixo que some quando o botão
+ * afunda no clique. Usa a propriedade `translate` (separada de `transform`),
+ * então convive com o whileTap/whileHover do Framer Motion.
+ * Personalize com --press-color e --press-depth.
+ */
+@utility arcade-press {
+  box-shadow: 0 var(--press-depth, 4px) 0 var(--press-color, var(--border-strong));
+  transition:
+    translate 90ms ease,
+    box-shadow 90ms ease,
+    background-color 200ms ease,
+    border-color 200ms ease,
+    color 200ms ease;
+
+  &:active {
+    translate: 0 var(--press-depth, 4px);
+    box-shadow: 0 0 0 var(--press-color, var(--border-strong));
+  }
+}
+
+/*
+ * Mira de seleção: cantos em L surgem ao redor do card no hover/foco,
+ * como o cursor de um menu de jogo. Puramente decorativo (pointer-events: none).
+ */
+@utility reticle {
+  position: relative;
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: -8px;
+    pointer-events: none;
+    --c: var(--accent);
+    --l: 16px;
+    --w: 2px;
+    background:
+      linear-gradient(var(--c), var(--c)) top left / var(--l) var(--w),
+      linear-gradient(var(--c), var(--c)) top left / var(--w) var(--l),
+      linear-gradient(var(--c), var(--c)) top right / var(--l) var(--w),
+      linear-gradient(var(--c), var(--c)) top right / var(--w) var(--l),
+      linear-gradient(var(--c), var(--c)) bottom left / var(--l) var(--w),
+      linear-gradient(var(--c), var(--c)) bottom left / var(--w) var(--l),
+      linear-gradient(var(--c), var(--c)) bottom right / var(--l) var(--w),
+      linear-gradient(var(--c), var(--c)) bottom right / var(--w) var(--l);
+    background-repeat: no-repeat;
+    opacity: 0;
+    scale: 1.04;
+    transition:
+      opacity 180ms ease,
+      scale 180ms ease;
+  }
+
+  &:hover::before,
+  &:focus-within::before {
+    opacity: 1;
+    scale: 1;
+  }
+}
+
+/* Rótulo HUD em fonte pixel (FASE 02, LV, status) */
+@utility label-pixel {
+  font-family: var(--font-pixelify), var(--font-jetbrains-mono), monospace;
+  font-size: 0.9375rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  line-height: 1.25rem;
 }
 
 /* Barras do mini equalizador ("Ouvindo: Lo-fi Beats") */

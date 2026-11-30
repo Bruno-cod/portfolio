@@ -8,18 +8,19 @@ type Variant = "primary" | "secondary" | "ghost";
 type Size = "sm" | "md";
 
 const base =
-  "inline-flex items-center justify-center gap-2 rounded-2xl font-medium select-none transition-colors disabled:pointer-events-none disabled:opacity-50";
+  "inline-flex items-center justify-center gap-2 rounded-2xl font-medium select-none disabled:pointer-events-none disabled:opacity-50";
 
+// primary/secondary = botões de fliperama (degrau 3D que afunda no clique)
 const variants: Record<Variant, string> = {
   primary:
-    "bg-accent text-accent-foreground shadow-tactile hover:bg-accent-hover hover:shadow-tactile-hover",
+    "arcade-press [--press-color:var(--accent-depth)] bg-accent text-accent-foreground hover:bg-accent-hover",
   secondary:
-    "surface-card rounded-2xl! text-foreground hover:border-border-strong hover:shadow-tactile-hover",
-  ghost: "text-muted hover:bg-surface-raised hover:text-foreground",
+    "arcade-press border border-border-strong bg-surface text-foreground hover:bg-surface-raised",
+  ghost: "text-muted transition-colors hover:bg-surface-raised hover:text-foreground",
 };
 
 const sizes: Record<Size, string> = {
-  sm: "h-9 px-4 text-sm",
+  sm: "h-9 px-4 text-sm [--press-depth:3px]",
   md: "h-12 px-6 text-[0.95rem]",
 };
 

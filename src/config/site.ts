@@ -1,19 +1,27 @@
 /**
- * Configuração central do site. Edite aqui nome, links e redes sociais —
- * Navbar, Footer e metadata leem deste arquivo.
+ * Configuração central do site. Edite aqui nome, contatos e redes —
+ * Navbar, seções, Footer e metadata leem deste arquivo.
  */
 export const siteConfig = {
-  name: "Bruno",
-  role: "Desenvolvedor Full-Stack",
+  name: "Bruno Castilho",
+  /** Nome curto exibido na Navbar. */
+  shortName: "Bruno",
+  title: "Desenvolvedor Full-Stack Jr. | ADS — CESAR School",
+  role: "Desenvolvedor Full-Stack Jr.",
+  location: "Paulista / Recife, PE",
   description:
-    "Portfólio profissional — estudos de caso de projetos full-stack desenvolvidos na CESAR School e em projetos pessoais.",
-  // TODO(etapa de deploy): trocar pelo domínio próprio
-  url: "https://example.com",
+    "Portfólio de Bruno Castilho, Desenvolvedor Full-Stack Jr. em formação em Análise e Desenvolvimento de Sistemas na CESAR School, com 6 anos de experiência em gestão de operações e equipes.",
+  // TODO(Etapa 4 — deploy): confirmar o domínio próprio
+  url: "https://brunocastilho.com.br",
   locale: "pt_BR",
+  contact: {
+    email: "brunokami1209@gmail.com",
+    phoneDisplay: "(81) 99753-3823",
+    whatsappUrl: "https://wa.me/5581997533823",
+  },
   links: {
-    github: "https://github.com/",
-    linkedin: "https://www.linkedin.com/",
-    email: "mailto:contato@example.com",
+    github: "https://github.com/Bruno-cod",
+    linkedin: "https://linkedin.com/in/bruno-castilho-7b1a2426b",
   },
 } as const;
 

@@ -6,7 +6,7 @@ import { OffCodePanel } from "@/components/layout/off-code-panel";
 const socials = [
   { label: "GitHub", href: siteConfig.links.github, Icon: GithubIcon },
   { label: "LinkedIn", href: siteConfig.links.linkedin, Icon: LinkedinIcon },
-  { label: "E-mail", href: siteConfig.links.email, Icon: Mail },
+  { label: "E-mail", href: `mailto:${siteConfig.contact.email}`, Icon: Mail },
 ];
 
 /** Footer minimalista: assinatura + redes à esquerda, "Fora do Código" no canto. */

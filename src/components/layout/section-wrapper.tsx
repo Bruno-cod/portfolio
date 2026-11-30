@@ -114,7 +114,11 @@ export function SectionWrapper({
           {hasHeader && (
             <header className="mb-12 max-w-2xl">
               {eyebrow && (
-                <motion.p variants={revealItem} className="tag text-mint!">
+                <motion.p
+                  variants={revealItem}
+                  className="label-pixel inline-flex items-center gap-2 text-mint"
+                >
+                  <span aria-hidden="true" className="size-2 bg-mint" />
                   {eyebrow}
                 </motion.p>
               )}

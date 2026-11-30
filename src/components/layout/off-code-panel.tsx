@@ -42,7 +42,7 @@ export function OffCodePanel() {
       aria-label="Fora do código"
       className="surface-card w-full max-w-64 p-3 hover:border-border-strong hover:shadow-tactile-hover"
     >
-      <p className="px-1 font-mono text-[0.7rem] tracking-wider text-muted uppercase">
+      <p className="label-pixel px-1 text-muted">
         Fora do Código <span aria-hidden="true">🎮</span>
       </p>
       <ul className="mt-2 flex flex-col gap-1">

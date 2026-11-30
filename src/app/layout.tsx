@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, JetBrains_Mono, Space_Grotesk } from "next/font/google";
+import { Inter, JetBrains_Mono, Pixelify_Sans, Space_Grotesk } from "next/font/google";
 import { Navbar } from "@/components/layout/navbar";
 import { Footer } from "@/components/layout/footer";
 import { MotionProvider } from "@/components/motion/motion-provider";
@@ -25,9 +25,18 @@ const jetbrainsMono = JetBrains_Mono({
   display: "swap",
 });
 
+// Fonte pixel — só para micro-rótulos HUD (FASE 02, LV, status)
+const pixelify = Pixelify_Sans({
+  variable: "--font-pixelify",
+  subsets: ["latin"],
+  weight: ["500"],
+  display: "swap",
+});
+
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
-  title: `${siteConfig.name} — ${siteConfig.role}`,
+  title: `${siteConfig.name} — ${siteConfig.title}`,
+  authors: [{ name: siteConfig.name, url: siteConfig.links.github }],
   description: siteConfig.description,
   openGraph: {
     type: "website",
@@ -47,7 +56,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       data-theme={DEFAULT_THEME}
       suppressHydrationWarning
       // motion-safe: rolagem suave só se o usuário não pediu "reduzir movimento"
-      className={`${spaceGrotesk.variable} ${inter.variable} ${jetbrainsMono.variable} h-full antialiased motion-safe:scroll-smooth`}
+      className={`${spaceGrotesk.variable} ${inter.variable} ${jetbrainsMono.variable} ${pixelify.variable} h-full antialiased motion-safe:scroll-smooth`}
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />

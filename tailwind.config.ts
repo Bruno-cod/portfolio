@@ -44,6 +44,7 @@ const config = {
         display: ["var(--font-space-grotesk)", "ui-sans-serif", "system-ui", "sans-serif"],
         sans: ["var(--font-inter)", "ui-sans-serif", "system-ui", "sans-serif"],
         mono: ["var(--font-jetbrains-mono)", "ui-monospace", "SFMono-Regular", "monospace"],
+        pixel: ["var(--font-pixelify)", "var(--font-jetbrains-mono)", "monospace"],
       },
       boxShadow: {
         tactile: "var(--shadow-tactile)",
