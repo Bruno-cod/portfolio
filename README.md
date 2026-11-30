@@ -140,7 +140,7 @@ npm run dev
 Acesse **http://localhost:3000**.
 
 ### Variáveis de ambiente (opcional)
-Copie o `.env.example` para `.env.local`. `NEXT_PUBLIC_SITE_URL` define a URL usada no canonical, no Open Graph, no `robots.txt`, no `sitemap.xml` e no JSON-LD. Sem ela, vale `https://brunocastilho.com.br`.
+Nenhuma variável é obrigatória. A URL pública (canonical, Open Graph, `robots.txt`, `sitemap.xml` e JSON-LD) é resolvida nesta ordem: `NEXT_PUBLIC_SITE_URL` (opcional, ver `.env.example`) → `VERCEL_PROJECT_PRODUCTION_URL` (injetada pela Vercel) → `https://brunocastilho.com.br`. Valores inválidos são ignorados com um aviso no build.
 
 ### Scripts disponíveis
 | Comando | Descrição |

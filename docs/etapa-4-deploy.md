@@ -8,8 +8,8 @@
 3. Na tela de configuração:
    - **Framework Preset:** Next.js (detectado sozinho).
    - **Build Command / Output:** deixe o padrão (`next build`).
-   - **Environment Variables:** por enquanto, deixe em branco ou veja a seção 3.
-4. Clique em **Deploy**. Em cerca de 1 minuto o site fica no ar em `https://<projeto>.vercel.app`.
+   - **Environment Variables:** **deixe em branco**. Não é preciso nenhuma (veja a seção 3).
+4. Clique em **Deploy**. Em cerca de 1 minuto o site fica no ar em um endereço do tipo `https://nome-do-projeto.vercel.app`.
 5. A partir daqui, **cada `git push` na `main` publica sozinho**, e os pushes em outras branches geram URLs de preview.
 
 ## 2. Domínio próprio (Registro.br → Vercel)
@@ -50,16 +50,20 @@
    Resolve-DnsName www.brunocastilho.com.br
    ```
 
-## 3. `NEXT_PUBLIC_SITE_URL` e `siteConfig.url`
-`siteConfig.url` (em `src/config/site.ts`) usa `NEXT_PUBLIC_SITE_URL` e, sem ela, cai em `https://brunocastilho.com.br`. Essa URL alimenta o canonical, o Open Graph, o `robots.txt`, o `sitemap.xml` e o JSON-LD.
+## 3. URL do site (`siteConfig.url`): nenhuma configuração necessária
+A URL pública alimenta o canonical, o Open Graph, o `robots.txt`, o `sitemap.xml` e o JSON-LD. Ela é resolvida automaticamente em `src/config/site.ts`, nesta ordem:
+
+1. `NEXT_PUBLIC_SITE_URL`, se você criar essa variável **com um endereço válido** (opcional).
+2. `VERCEL_PROJECT_PRODUCTION_URL`, **injetada pela própria Vercel** em todo build. Ela vale o `*.vercel.app` antes do domínio e o domínio próprio depois que ele é conectado.
+3. `https://brunocastilho.com.br`, usado no build local.
 
 | Momento | O que fazer |
 |---|---|
-| **Antes do domínio ficar ativo** (testes em `*.vercel.app`) | Em **Settings → Environment Variables**, crie `NEXT_PUBLIC_SITE_URL` = `https://<projeto>.vercel.app` (ambiente *Production*) e faça **Redeploy**. |
-| **Domínio ativo** | Troque o valor para `https://brunocastilho.com.br`, ou apague a variável (o padrão já é esse domínio), e faça **Redeploy**. |
-| **Domínio diferente** | Atualize o valor da variável **e** o padrão em `src/config/site.ts`. |
+| **Antes do domínio ficar ativo** | Nada. O site já usa o `*.vercel.app` correto. |
+| **Domínio ativo** | Faça um **Redeploy** (Deployments → ⋯ → Redeploy) para o build pegar o domínio novo. |
+| **Quer forçar outra URL** | Crie `NEXT_PUBLIC_SITE_URL` com o endereço **real e completo** (ex.: `https://brunocastilho.com.br`), sem `<` `>` e sem barra no final, e faça **Redeploy**. |
 
-> Por começar com `NEXT_PUBLIC_`, o valor é gravado **no build**. Depois de alterar, sempre use **Deployments → ⋯ → Redeploy**.
+> Um valor inválido nessa variável **não quebra mais o build**: ele é ignorado e aparece `[site] NEXT_PUBLIC_SITE_URL inválida (...)` no log, com o site usando a opção seguinte.
 
 ## 4. Conferência pós-deploy
 - [ ] `https://brunocastilho.com.br/robots.txt` e `/sitemap.xml` mostram o domínio certo.
