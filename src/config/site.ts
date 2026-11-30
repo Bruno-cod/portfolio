@@ -11,8 +11,11 @@ export const siteConfig = {
   location: "Paulista / Recife, PE",
   description:
     "Portfólio de Bruno Castilho, Desenvolvedor Full-Stack Jr. em formação em Análise e Desenvolvimento de Sistemas na CESAR School, com 6 anos de experiência em gestão de operações e equipes.",
-  // TODO(Etapa 4 — deploy): confirmar o domínio próprio
-  url: "https://brunocastilho.com.br",
+  /**
+   * URL pública do site (sem barra no final). Defina NEXT_PUBLIC_SITE_URL na
+   * Vercel para testar em outro endereço; sem ela, usa o domínio próprio.
+   */
+  url: (process.env.NEXT_PUBLIC_SITE_URL || "https://brunocastilho.com.br").replace(/\/+$/, ""),
   locale: "pt_BR",
   contact: {
     email: "brunokami1209@gmail.com",

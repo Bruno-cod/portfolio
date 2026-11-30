@@ -33,16 +33,46 @@ const pixelify = Pixelify_Sans({
   display: "swap",
 });
 
+const pageTitle = `${siteConfig.name} — ${siteConfig.title}`;
+
+// A imagem OG e os ícones vêm dos arquivos opengraph-image.tsx, icon.tsx e
+// apple-icon.tsx (o Next injeta as <meta>/<link> automaticamente).
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
-  title: `${siteConfig.name} — ${siteConfig.title}`,
-  authors: [{ name: siteConfig.name, url: siteConfig.links.github }],
+  title: pageTitle,
   description: siteConfig.description,
+  applicationName: siteConfig.name,
+  authors: [{ name: siteConfig.name, url: siteConfig.links.github }],
+  creator: siteConfig.name,
+  keywords: [
+    "Bruno Castilho",
+    "Desenvolvedor Full-Stack",
+    "Desenvolvedor Full-Stack Jr.",
+    "Estágio em desenvolvimento",
+    "CESAR School",
+    "Análise e Desenvolvimento de Sistemas",
+    "Next.js",
+    "React",
+    "TypeScript",
+    "FastAPI",
+    "Recife",
+  ],
+  alternates: { canonical: "/" },
   openGraph: {
     type: "website",
     locale: siteConfig.locale,
+    url: "/",
     siteName: siteConfig.name,
+    title: pageTitle,
+    description: siteConfig.description,
   },
+  twitter: {
+    card: "summary_large_image",
+    title: pageTitle,
+    description: siteConfig.description,
+  },
+  robots: { index: true, follow: true },
+  formatDetection: { telephone: false },
 };
 
 export const viewport: Viewport = {
